@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: covoit-campus-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: covoit_campus
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
+    ports:
+      - "5432:5432"
+    volumes:
+      - covoit-campus-db:/var/lib/postgresql/data
+volumes:
+  covoit-campus-db:
